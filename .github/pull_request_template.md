@@ -1,41 +1,23 @@
-## Escopo
+## Description
+<!-- What was done and why. Link the related issue: Closes #123 -->
 
-<!-- Um PR, um propósito. Normalmente uma aula do curso. -->
+## Changes
+<!-- This section will be used to generate release notes. Keep it concise. -->
+<!-- Suggested format:
+  [FEAT] Added dash ability that teleports the player to the projectile impact point
+  [FIX] Corrected explosive barrel applying damage twice on overlapping hits
+  [REFACTOR] Extracted interaction trace into UPRInteractionComponent
+-->
 
-## Descrição
-
-<!-- O que muda e por quê. Refs #N / Closes #N -->
-
-## Mudanças
-
-- [FEAT]
-- [FIX]
-- [REFACTOR]
-
-## Como testar
-
-1. Compilar `RoguelikeEditor` (Development Editor, Win64) sem warnings novos.
-2. Abrir o mapa e dar Play.
-3.
+## How to Test / Points to Consider
+<!-- This helps the reviewer know where to focus. -->
+1. Simple step-by-step instructions for testing (e.g., Open `Lvl_ThirdPerson`, press Play and hold W: the character moves forward).
+2. Indicate whether a full rebuild with the editor closed is required (header or class layout changes), or whether config/assets were changed (`Config/*.ini`, input mappings, Blueprint defaults).
 
 ## Checklist
-
-- [ ] Compila sem erro e sem warning novo
-- [ ] Testado em PIE (Play In Editor)
-- [ ] Sem `Tick` ligado sem uso, sem include desnecessário no `.h` (forward declaration)
-- [ ] `UPROPERTY` com especificadores e `Category` corretos
-- [ ] Comentários só com o porquê
-- [ ] Só os arquivos da mudança no diff (`git diff --stat origin/main...HEAD`)
-
-## Rubrica (mínimo 95, com a trajetória das notas)
-
-| Critério | Peso | Nota |
-| --- | ---: | ---: |
-| Funciona e foi testado em PIE (evidência) | 25 | |
-| Bordas e erros (nulos, ensure/check, casos de uso) | 20 | |
-| Sem código morto, duplicação ou espaguete | 15 | |
-| Convenções Unreal (UPROPERTY, includes, nomes, ownership) | 15 | |
-| Comentários curtos e só com o porquê | 10 | |
-| Clareza do PR (o que, por quê, limites) | 10 | |
-| Verificação executada (build e play) | 5 | |
-| **Total** | **100** | |
+- [ ] The code compiles without any new errors or warnings (`RoguelikeEditor`, Development Editor, Win64).
+- [ ] I tested the change in PIE (Play In Editor).
+- [ ] I performed a self-review of my own code.
+- [ ] No leftover debug code (`UE_LOG`/`DrawDebug*` spam, `GEngine->AddOnScreenDebugMessage`, commented blocks) remains.
+- [ ] Module dependencies in `Roguelike.Build.cs` (if any) have been updated, in `Private` unless a public header needs them.
+- [ ] Headers use forward declarations; includes live in the `.cpp`. No unused `Tick` enabled.
