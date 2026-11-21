@@ -17,12 +17,6 @@ APRCharacter::APRCharacter()
 
 }
 
-void APRCharacter::BeginPlay()
-{
-	Super::BeginPlay();
-	
-}
-
 void APRCharacter::Move(const FInputActionValue& InValue)
 {
 	FVector2D InputValue = InValue.Get<FVector2D>();

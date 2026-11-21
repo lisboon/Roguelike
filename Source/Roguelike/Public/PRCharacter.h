@@ -33,9 +33,7 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	TObjectPtr<UCameraComponent> CameraComp;
 
-	virtual void BeginPlay() override;
-
-	void Move(const FInputActionValue& Value);
+	void Move(const FInputActionValue& InValue);
 
 public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
