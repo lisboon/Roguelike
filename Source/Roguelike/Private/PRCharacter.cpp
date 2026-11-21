@@ -1,15 +1,13 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
+// Copyright 2026, Lisboon. All Rights Reserved.
 
 #include "PRCharacter.h"
+#include "EnhancedInputComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 
-// Sets default values
 APRCharacter::APRCharacter()
 {
- 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
 
 	SpringArmComp = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArmComp"));
 	SpringArmComp->SetupAttachment(RootComponent);
@@ -19,24 +17,22 @@ APRCharacter::APRCharacter()
 
 }
 
-// Called when the game starts or when spawned
-void APRCharacter::BeginPlay()
+void APRCharacter::Move(const FInputActionValue& InValue)
 {
-	Super::BeginPlay();
-	
+	FVector2D InputValue = InValue.Get<FVector2D>();
+
+	FVector MoveDirection = FVector(InputValue.X, InputValue.Y, 0.0f);
+
+	AddMovementInput(MoveDirection);
 }
 
-// Called every frame
-void APRCharacter::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
-
-}
-
-// Called to bind functionality to input
 void APRCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	UEnhancedInputComponent* EnhancedInput = CastChecked<UEnhancedInputComponent>(PlayerInputComponent);
+
+	EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &APRCharacter::Move);
 
 }
 
