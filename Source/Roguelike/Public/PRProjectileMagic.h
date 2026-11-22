@@ -6,6 +6,7 @@
 #include "GameFramework/Actor.h"
 #include "PRProjectileMagic.generated.h"
 
+class UNiagaraSystem;
 class UProjectileMovementComponent;
 class USphereComponent;
 class UNiagaraComponent;
@@ -14,10 +15,15 @@ UCLASS()
 class ROGUELIKE_API APRProjectileMagic : public AActor
 {
 	GENERATED_BODY()
-	
 
 protected:
-	
+
+	UPROPERTY(EditDefaultsOnly, Category = "Effects")
+	TObjectPtr<UNiagaraSystem> ExplosionEffect;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Damage")
+	float DamageAmount = 10.0f;
+
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	TObjectPtr<USphereComponent> SphereComp;
 
@@ -27,8 +33,12 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	TObjectPtr<UProjectileMovementComponent> ProjectileMovementComp;
 
-public:	
+	UFUNCTION()
+	void OnActorHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
+
+public:
+
+	virtual void PostInitializeComponents() override;
 
 	APRProjectileMagic();
-
 };
