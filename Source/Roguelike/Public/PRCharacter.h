@@ -12,6 +12,7 @@ struct FInputActionValue;
 class UInputAction;
 class USpringArmComponent;
 class UCameraComponent;
+class UAnimMontage;
 
 UCLASS()
 class ROGUELIKE_API APRCharacter : public ACharacter
@@ -28,6 +29,12 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, Category = "PrimaryAttack")
 	FName MuzzleSocketName;
+
+	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack")
+	float AttackDelay = 0.2f;
+
+	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack")
+	TObjectPtr<UAnimMontage> AttackAnim;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> MoveAction;
@@ -49,6 +56,8 @@ protected:
 	void Look(const FInputActionInstance& InValue);
 
 	void PrimaryAttack();
+
+	void AttackTimerElapsed();
 
 public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

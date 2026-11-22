@@ -55,6 +55,14 @@ void APRCharacter::Look(const FInputActionInstance& InValue)
 
 void APRCharacter::PrimaryAttack()
 {
+	PlayAnimMontage(AttackAnim);
+
+	FTimerHandle AttackTimerHandle;
+	GetWorldTimerManager().SetTimer(AttackTimerHandle, this, &APRCharacter::AttackTimerElapsed, AttackDelay);
+}
+
+void APRCharacter::AttackTimerElapsed()
+{
 	FVector SpawnLocation = GetMesh()->GetSocketLocation(MuzzleSocketName);
 	FRotator SpawnRotation = GetControlRotation();
 	FActorSpawnParameters SpawnParams;
