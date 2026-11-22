@@ -11,6 +11,7 @@ APRCharacter::APRCharacter()
 
 	SpringArmComp = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArmComp"));
 	SpringArmComp->SetupAttachment(RootComponent);
+	SpringArmComp->bUsePawnControlRotation = true;
 
 	CameraComp = CreateDefaultSubobject<UCameraComponent>(TEXT("CameraComp"));
 	CameraComp->SetupAttachment(SpringArmComp);
@@ -21,9 +22,22 @@ void APRCharacter::Move(const FInputActionValue& InValue)
 {
 	FVector2D InputValue = InValue.Get<FVector2D>();
 
-	FVector MoveDirection = FVector(InputValue.X, InputValue.Y, 0.0f);
+	FRotator ControlRot = GetControlRotation();
 
-	AddMovementInput(MoveDirection);
+	ControlRot.Pitch = 0.0f;
+
+	AddMovementInput(ControlRot.Vector(), InputValue.X);
+
+	FVector RightDirection = ControlRot.RotateVector(FVector::RightVector);
+	AddMovementInput(RightDirection, InputValue.Y);
+}
+
+void APRCharacter::Look(const FInputActionInstance& InValue)
+{
+	FVector2D InputValue = InValue.GetValue().Get<FVector2D>();
+	
+	AddControllerPitchInput(InputValue.Y);
+	AddControllerYawInput(InputValue.X);
 }
 
 void APRCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -33,6 +47,6 @@ void APRCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	UEnhancedInputComponent* EnhancedInput = CastChecked<UEnhancedInputComponent>(PlayerInputComponent);
 
 	EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &APRCharacter::Move);
-
+	EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &APRCharacter::Look);
 }
 

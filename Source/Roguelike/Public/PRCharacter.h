@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "PRCharacter.generated.h"
 
+struct FInputActionInstance;
 struct FInputActionValue;
 class UInputAction;
 class USpringArmComponent;
@@ -34,6 +35,8 @@ protected:
 	TObjectPtr<UCameraComponent> CameraComp;
 
 	void Move(const FInputActionValue& InValue);
+
+	void Look(const FInputActionInstance& InValue);
 
 public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
