@@ -21,6 +21,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Effects")
 	TObjectPtr<UNiagaraSystem> ExplosionEffect;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Damage")
+	float DamageAmount = 10.0f;
+
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	TObjectPtr<USphereComponent> SphereComp;
 
@@ -32,11 +35,10 @@ protected:
 
 	UFUNCTION()
 	void OnActorHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
-	
-public:	
+
+public:
 
 	virtual void PostInitializeComponents() override;
 
 	APRProjectileMagic();
-
 };

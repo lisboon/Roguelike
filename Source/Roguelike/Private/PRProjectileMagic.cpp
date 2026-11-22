@@ -1,6 +1,5 @@
 // Copyright 2026, Lisboon. All Rights Reserved.
 
-
 #include "PRProjectileMagic.h"
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
@@ -8,13 +7,18 @@
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
+namespace
+{
+	const FName ProjectileCollisionProfile(TEXT("Projectile"));
+}
+
 APRProjectileMagic::APRProjectileMagic()
 {
 	SphereComp = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComp"));
 	RootComponent = SphereComp;
 	SphereComp->SetSphereRadius(16.0f);
-	SphereComp->SetCollisionProfileName("Projectile");
-	
+	SphereComp->SetCollisionProfileName(ProjectileCollisionProfile);
+
 	LoopedNiagaraComp = CreateDefaultSubobject<UNiagaraComponent>(TEXT("LoopedNiagaraComp"));
 	LoopedNiagaraComp->SetupAttachment(SphereComp);
 
@@ -34,7 +38,7 @@ void APRProjectileMagic::OnActorHit(UPrimitiveComponent* HitComponent, AActor* O
 {
 	TSubclassOf<UDamageType> DamageTypeClass = UDamageType::StaticClass();
 
-	UGameplayStatics::ApplyDamage(OtherActor, 10.0f, GetInstigatorController(), this, DamageTypeClass);
+	UGameplayStatics::ApplyDamage(OtherActor, DamageAmount, GetInstigatorController(), this, DamageTypeClass);
 
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, ExplosionEffect, GetActorLocation());
 
