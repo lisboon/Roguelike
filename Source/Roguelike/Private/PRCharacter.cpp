@@ -30,6 +30,7 @@ void APRCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 	EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &APRCharacter::Move);
 	EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &APRCharacter::Look);
+	EnhancedInput->BindAction(JumpAction, ETriggerEvent::Triggered, this, &APRCharacter::Jump);
 	EnhancedInput->BindAction(PrimaryAttackAction, ETriggerEvent::Triggered, this, &APRCharacter::PrimaryAttack);
 }
 
