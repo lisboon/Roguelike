@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "PRCharacter.generated.h"
 
+class UNiagaraSystem;
+class USoundBase;
 class APRProjectileMagic;
 struct FInputActionInstance;
 struct FInputActionValue;
@@ -26,6 +28,12 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack")
 	TSubclassOf<APRProjectileMagic> ProjectileClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack")
+	TObjectPtr<UNiagaraSystem> CastingEffect;
+
+	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack")
+	TObjectPtr<USoundBase> CastingSound;
 
 	UPROPERTY(VisibleAnywhere, Category = "PrimaryAttack")
 	FName MuzzleSocketName;
