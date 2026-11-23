@@ -3,8 +3,10 @@
 #include "PRCharacter.h"
 #include "PRProjectileMagic.h"
 #include "EnhancedInputComponent.h"
+#include "NiagaraFunctionLibrary.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 APRCharacter::APRCharacter()
 {
@@ -58,6 +60,10 @@ void APRCharacter::PrimaryAttack()
 {
 	PlayAnimMontage(AttackAnim);
 
+	UNiagaraFunctionLibrary::SpawnSystemAttached(CastingEffect, GetMesh(), MuzzleSocketName, FVector::ZeroVector, FRotator::ZeroRotator, EAttachLocation::Type::SnapToTarget, true);
+
+	UGameplayStatics::PlaySound2D(this, CastingSound);
+
 	FTimerHandle AttackTimerHandle;
 	GetWorldTimerManager().SetTimer(AttackTimerHandle, this, &APRCharacter::AttackTimerElapsed, AttackDelay);
 }
@@ -70,5 +76,7 @@ void APRCharacter::AttackTimerElapsed()
 	SpawnParams.Instigator = this;
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
-	GetWorld()->SpawnActor<AActor>(ProjectileClass, SpawnLocation, SpawnRotation, SpawnParams);
+	AActor* NewProjectile = GetWorld()->SpawnActor<AActor>(ProjectileClass, SpawnLocation, SpawnRotation, SpawnParams);
+
+	MoveIgnoreActorAdd(NewProjectile);
 }
