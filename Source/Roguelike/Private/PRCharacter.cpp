@@ -5,6 +5,7 @@
 #include "EnhancedInputComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -22,6 +23,13 @@ APRCharacter::APRCharacter()
 	MuzzleSocketName = "Muzzle_01";
 }
 
+void APRCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+
+	WalkSpeed = GetCharacterMovement()->MaxWalkSpeed;
+}
+
 void APRCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -29,6 +37,8 @@ void APRCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	UEnhancedInputComponent* EnhancedInput = CastChecked<UEnhancedInputComponent>(PlayerInputComponent);
 
 	EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &APRCharacter::Move);
+	EnhancedInput->BindAction(SprintAction, ETriggerEvent::Started, this, &APRCharacter::Sprint);
+	EnhancedInput->BindAction(SprintAction, ETriggerEvent::Completed, this, &APRCharacter::Sprint);
 	EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &APRCharacter::Look);
 	EnhancedInput->BindAction(JumpAction, ETriggerEvent::Triggered, this, &APRCharacter::Jump);
 	EnhancedInput->BindAction(PrimaryAttackAction, ETriggerEvent::Triggered, this, &APRCharacter::PrimaryAttack);
@@ -54,6 +64,13 @@ void APRCharacter::Look(const FInputActionInstance& InValue)
 
 	AddControllerPitchInput(InputValue.Y);
 	AddControllerYawInput(InputValue.X);
+}
+
+void APRCharacter::Sprint(const FInputActionValue& InValue)
+{
+	bool bIsSprinting = InValue.Get<bool>();
+
+	GetCharacterMovement()->MaxWalkSpeed = bIsSprinting ? SprintSpeed : WalkSpeed;
 }
 
 void APRCharacter::PrimaryAttack()

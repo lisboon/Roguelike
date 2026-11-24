@@ -44,8 +44,16 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack")
 	TObjectPtr<UAnimMontage> AttackAnim;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Movement")
+	float SprintSpeed = 800.0f;
+
+	float WalkSpeed = 0.0f;
+
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> MoveAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> SprintAction;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> LookAction;
@@ -64,11 +72,15 @@ protected:
 
 	void Move(const FInputActionValue& InValue);
 
+	void Sprint(const FInputActionValue& InValue);
+
 	void Look(const FInputActionInstance& InValue);
 
 	void PrimaryAttack();
 
 	void AttackTimerElapsed();
+
+	virtual void BeginPlay() override;
 
 public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
