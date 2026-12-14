@@ -2,6 +2,7 @@
 
 #include "Player/PRInteractionComponent.h"
 #include "DrawDebugHelpers.h"
+#include "Engine/OverlapResult.h"
 
 UPRInteractionComponent::UPRInteractionComponent()
 {
@@ -16,5 +17,42 @@ void UPRInteractionComponent::TickComponent(float DeltaTime, ELevelTick TickType
 
 	FVector Center = PC->GetPawn()->GetActorLocation();
 
-	DrawDebugBox(GetWorld(), Center, FVector(20.0f), FColor::Green);
+	ECollisionChannel CollisionChannel = ECC_Visibility;
+
+	FCollisionShape Shape;
+	Shape.SetSphere(InteractionRadius);
+
+	TArray<FOverlapResult> Overlaps;
+	GetWorld()->OverlapMultiByChannel(Overlaps, Center, FQuat::Identity, CollisionChannel, Shape);
+
+	DrawDebugSphere(GetWorld(), Center, InteractionRadius, 32, FColor::Green);
+
+	AActor* BestActor = nullptr;
+	float HighestDotResult = -1.0f;
+
+	for (FOverlapResult& Overlap : Overlaps)
+	{
+		FVector OverlapLocation = Overlap.GetActor()->GetActorLocation();
+
+		DrawDebugBox(GetWorld(), OverlapLocation, FVector(50.0f), FColor::Red);
+
+		FVector DirectionOverlap = (OverlapLocation - Center).GetSafeNormal();
+
+		float DotResult = FVector::DotProduct(DirectionOverlap, PC->GetControlRotation().Vector());
+
+		FString DebugString = FString::Printf(TEXT("Dot Result: %f"), DotResult);
+
+		DrawDebugString(GetWorld(), OverlapLocation, DebugString, nullptr, FColor::White, 0.0f, true);
+
+		if (DotResult > HighestDotResult)
+		{
+			BestActor = Overlap.GetActor();
+			HighestDotResult = DotResult;
+		}
+	}
+
+	if (BestActor)
+	{
+		DrawDebugBox(GetWorld(), BestActor->GetActorLocation(), FVector(60.0f), FColor::Blue);
+	}
 }
