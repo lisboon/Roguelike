@@ -29,6 +29,8 @@ APRProjectileMagic::APRProjectileMagic()
 	ProjectileMovementComp = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMoveComp"));
 	ProjectileMovementComp->InitialSpeed = 2000.f;
 	ProjectileMovementComp->ProjectileGravityScale = 0.0f;
+
+	InitialLifeSpan = 10.0f;
 }
 
 void APRProjectileMagic::PostInitializeComponents()

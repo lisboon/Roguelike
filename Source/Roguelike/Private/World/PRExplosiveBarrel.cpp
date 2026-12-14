@@ -50,8 +50,15 @@ void APRExplosiveBarrel::Explode()
 {
 	bExploded = true;
 
-	ActiveBurningEffectComp->Deactivate();
-	ActiveBurningSoundComp->Stop();
+	if (ActiveBurningEffectComp)
+	{
+		ActiveBurningEffectComp->Deactivate();
+	}
+
+	if (ActiveBurningSoundComp)
+	{
+		ActiveBurningSoundComp->Stop();
+	}
 
 	RadialForceComp->FireImpulse();
 
