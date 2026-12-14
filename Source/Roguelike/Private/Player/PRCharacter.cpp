@@ -1,7 +1,7 @@
 // Copyright 2026, Lisboon. All Rights Reserved.
 
-#include "PRCharacter.h"
-#include "PRProjectileMagic.h"
+#include "Player/PRCharacter.h"
+#include "Combat/PRProjectileMagic.h"
 #include "EnhancedInputComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "GameFramework/SpringArmComponent.h"

@@ -1,6 +1,6 @@
 // Copyright 2026, Lisboon. All Rights Reserved.
 
-#include "PRProjectileMagic.h"
+#include "Combat/PRProjectileMagic.h"
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/AudioComponent.h"
