@@ -16,7 +16,12 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Interaction")
 	float InteractionRadius = 800.0f;
 
+	UPROPERTY()
+	TObjectPtr<AActor> SelectedActor;
+
 public:
+
+	void Interact();
 
 	UPRInteractionComponent();
 

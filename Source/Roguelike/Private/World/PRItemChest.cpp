@@ -14,10 +14,8 @@ APRItemChest::APRItemChest()
 	LidMeshComp->SetupAttachment(BaseMeshComp);
 }
 
-void APRItemChest::BeginPlay()
+void APRItemChest::Interact()
 {
-	Super::BeginPlay();
-
 	SetActorTickEnabled(true);
 }
 

@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "PRPlayerController.generated.h"
 
+class UInputAction;
 class UPRInteractionComponent;
 
 UCLASS()
@@ -17,6 +18,13 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Components")
 	TObjectPtr<UPRInteractionComponent> InteractionComp;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> InteractAction;
+
+	void StartInteract();
+
+	virtual void SetupInputComponent() override;
 
 public:
 
