@@ -1,8 +1,6 @@
 # Roguelike
 
-Action roguelike em C++ e Unreal Engine 5.8, feito acompanhando o curso
-[Professional Game Development in C++ and Unreal Engine 5](https://tomlooman.com/courses/unrealengine-cpp)
-de Tom Looman ([projeto de referência](https://github.com/tomlooman/ActionRoguelike/tree/UE5.6-CourseProject)).
+Action roguelike em C++ e Unreal Engine 5.8
 
 ## Requisitos
 
