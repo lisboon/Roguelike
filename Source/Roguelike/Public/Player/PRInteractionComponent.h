@@ -11,6 +11,11 @@ class ROGUELIKE_API UPRInteractionComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
+protected:
+
+	UPROPERTY(EditDefaultsOnly, Category = "Interaction")
+	float InteractionRadius = 800.0f;
+
 public:
 
 	UPRInteractionComponent();
